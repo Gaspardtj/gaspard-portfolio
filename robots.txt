@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gaspardtj.github.io/gaspard-portfolio/sitemap.xml
