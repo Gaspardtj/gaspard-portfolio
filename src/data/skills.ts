@@ -1,58 +1,77 @@
-
 import type { SkillGroup } from "../types";
 
 export const skillGroups: SkillGroup[] = [
-  { category: "Security", skills: ["Cybersecurity"] },
   {
-    category: "Programming Languages",
-    skills: ["Python", "Java", "JavaScript", "C++", "TypeScript"],
-  },
-  {
-    category: "Frontend Development",
+    category: "Languages",
     skills: [
-      "React",
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "Kotlin",
+      "Java",
+      "C++",
+      "SQL",
       "HTML",
       "CSS",
-      "Responsive Design",
+    ],
+  },
+  {
+    category: "Web & Mobile",
+    skills: [
+      "React",
+      "Vite",
+      "React Router",
       "Progressive Web Apps",
+      "Jetpack Compose",
+      "Room",
+      "Responsive Design",
+      "SEO",
     ],
   },
   {
-    category: "Backend & Databases",
+    category: "Backend & Data",
     skills: [
-      "Supabase",
+      "Django",
+      "Django REST Framework",
       "PostgreSQL",
-      "REST APIs",
-      "Third-Party API Integration",
-    ],
-  },
-  {
-    category: "AI & Emerging Technologies",
-    skills: [
+      "Supabase",
+      "REST API Design",
       "Google Gemini API",
-      "AI Integration",
-      "Prompt Engineering Fundamentals",
     ],
   },
   {
-    category: "Tools & Deployment",
+    category: "Tools & DevOps",
     skills: [
       "Git",
       "GitHub",
       "GitHub Actions",
+      "Docker",
       "Vercel",
+      "Cloudflare Pages",
       "Render",
+      "Robolectric",
+    ],
+  },
+  {
+    category: "Software Process",
+    skills: [
+      "Requirements (SRS)",
+      "Use-case & Data Modelling",
+      "System Architecture",
+      "UI Design",
+      "Rollout Planning",
+      "Technical Handover",
     ],
   },
   {
     category: "Professional Skills",
     skills: [
       "Leadership",
-      "Public Speaking",
       "Mentoring",
-      "Problem Solving",
+      "Public Speaking",
+      "Client Communication",
       "Cross-Cultural Collaboration",
-      "Adaptability",
+      "Problem Solving",
     ],
   },
 ];

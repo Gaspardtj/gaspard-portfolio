@@ -1,0 +1,29 @@
+{
+  "siteUrl": "https://gaspardtj.github.io/gaspard-portfolio",
+  "routes": {
+    "/": {
+      "title": "Gaspard Tumusiime | Software Engineer · Full-Stack Web & Android Developer",
+      "description": "Gaspard Tumusiime is a software engineer and Software Engineering student at USIU-Africa building Django REST backends, production websites and Android apps. Based in Nairobi, Kenya and Uganda."
+    },
+    "/about": {
+      "title": "About Gaspard Tumusiime | Software Engineer",
+      "description": "About Gaspard Tumusiime: Software Engineering student at USIU-Africa, Millennium Fellow and co-founder of Nzuri Tech Solutions."
+    },
+    "/projects": {
+      "title": "Projects by Gaspard Tumusiime | DailyNotes, SELIT.africa, CTAYO, Hope Band",
+      "description": "Projects by Gaspard Tumusiime: the DailyNotes Android app (APK download), the SELIT.africa marketplace, client websites for CTAYO and Hope Band, Meditrack and more."
+    },
+    "/experience": {
+      "title": "Experience | Gaspard Tumusiime",
+      "description": "Gaspard Tumusiime's experience: Software Engineering Intern at SELIT.africa, freelance web developer, co-founder of Nzuri Tech Solutions, and leadership roles."
+    },
+    "/skills": {
+      "title": "Skills | Gaspard Tumusiime",
+      "description": "Gaspard Tumusiime's skills: Python, TypeScript, Kotlin, React, Django REST Framework, PostgreSQL, Jetpack Compose, Docker and GitHub Actions."
+    },
+    "/contact": {
+      "title": "Contact Gaspard Tumusiime",
+      "description": "Get in touch with Gaspard Tumusiime about freelance websites, mobile apps or software engineering roles."
+    }
+  }
+}

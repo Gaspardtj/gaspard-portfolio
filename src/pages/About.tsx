@@ -1,145 +1,119 @@
-import { images } from "../data/images";
-import { BookOpen, GraduationCap, Globe2, Target } from "lucide-react";
+import { Award, BookOpen, GraduationCap } from "lucide-react";
 import Photo from "../components/ui/Photo";
 import SectionHeading from "../components/ui/SectionHeadings";
+import { images } from "../data/images";
 import { profile } from "../data/profile";
+
+const coursework = [
+  "Data Structures & Algorithms",
+  "Object-Oriented Programming",
+  "System Analysis & Design",
+  "Software Engineering",
+  "Website Design",
+];
 
 export default function About() {
   return (
-    <div className="space-y-20 pb-16">
-      <section>
-        <SectionHeading
-          eyebrow="Get to Know Me"
-          title="More than just code."
-          description="My journey combines software engineering, entrepreneurship, leadership and a commitment to meaningful social impact."
-        />
-
-        <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+    <div className="space-y-24">
+      <section className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="relative mx-auto w-full max-w-sm lg:sticky lg:top-28">
+          <div className="absolute -inset-3 -z-10 -rotate-2 rounded-[2.5rem] bg-gradient-to-br from-emerald-100 via-sky-100 to-brand-200" />
           <Photo
-            src={images.about}
-            alt="Gaspard Tumusiime"
-            className="aspect-[4/5] w-full rounded-3xl border border-slate-200 object-cover"
+            src={images.profile}
+            alt={profile.name}
+            className="aspect-[4/5] w-full rounded-[2rem] object-cover object-[center_20%] shadow-xl shadow-slate-300/60"
           />
+        </div>
 
-          <div className="space-y-6 leading-8 text-slate-600">
-            <h2 className="text-2xl font-bold text-slate-900">
-              Hi, I'm Gaspard.
-            </h2>
+        <div>
+          <SectionHeading as="h1" eyebrow="About" title="Hi, I'm Gaspard." />
 
+          <div className="-mt-4 space-y-5 text-lg leading-8 text-slate-600">
             <p>
-              I'm pursuing a Bachelor of Science in Software
-              Engineering at United States International
-              University - Africa (USIU-Africa).
+              I'm a third-year Software Engineering student at United States
+              International University – Africa in Nairobi, and I build
+              full-stack web, backend and Android software for real users.
             </p>
-
             <p>
-              My technical experience includes developing
-              full-stack web applications, integrating AI
-              services, working with databases and APIs,
-              and collaborating on software projects.
+              Most recently I was a Software Engineering Intern at
+              SELIT.africa, where I co-led delivery of a bilingual marketplace
+              for refugee and host communities in Kyangwali, writing its Django
+              REST backend and its full SDLC documentation. After that I built
+              and launched websites for two community organisations in the same
+              settlement.
             </p>
-
             <p>
-              Beyond software development, I've been involved
-              in digital skills training, youth mentorship,
-              sustainability initiatives and entrepreneurship.
-              These experiences have strengthened my interest
-              in technology that addresses real challenges.
+              Outside of code I'm a Millennium Fellow, I've trained more than
+              200 students in digital skills, and I'm co-founding Nzuri Tech
+              Solutions to help SMEs, NGOs and schools go digital.
             </p>
-
-            <p>
-              I'm currently seeking opportunities to contribute
-              to software development while learning from
-              experienced engineering teams.
+            <p className="font-medium text-ink">
+              I'm currently looking for a software engineering internship.
             </p>
-
-            <div className="grid gap-4 pt-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-slate-200 bg-sky-50 p-5">
-                <Target className="mb-3 text-sky-700" />
-                <h3 className="font-semibold text-slate-900">
-                  Career Focus
-                </h3>
-                <p className="mt-2 text-sm">
-                  Software engineering and product development.
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-slate-200 bg-sky-50 p-5">
-                <Globe2 className="mb-3 text-sky-700" />
-                <h3 className="font-semibold text-slate-900">
-                  Interests
-                </h3>
-                <p className="mt-2 text-sm">
-                  Technology, entrepreneurship and sustainability.
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
       <section>
-        <SectionHeading
-          eyebrow="Academic Background"
-          title="Education"
-        />
+        <SectionHeading eyebrow="Education" title="Where I've studied" />
 
-        <div className="space-y-5">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-7">
+        <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+          <article className="rounded-3xl border border-slate-200 bg-white p-7 md:p-9">
             <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <GraduationCap className="mb-4 text-sky-700" size={30} />
-                <h3 className="text-xl font-semibold text-slate-900">
-                  BSc Software Engineering
-                </h3>
-                <p className="mt-2 text-slate-700">
-                  United States International University - Africa
-                </p>
-              </div>
-              <span className="text-sm text-sky-700">
-                2024 - 2028 (Expected)
+              <span className="rounded-2xl bg-brand-50 p-3 text-brand-600">
+                <GraduationCap size={26} />
+              </span>
+              <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-700">
+                Sep 2024 – Jun 2028 (Expected)
               </span>
             </div>
-
-            <p className="mt-5 text-sm leading-7 text-slate-600">
-              Relevant coursework includes System Analysis and
-              Design, Introduction to Software Engineering,
-              Website Design, Object-Oriented Programming,
-              and Data Structures and Algorithms.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-7">
-            <BookOpen className="mb-4 text-sky-700" size={30} />
-            <h3 className="text-xl font-semibold text-slate-900">
-              Secondary Education
+            <h3 className="mt-5 text-xl font-bold text-ink">
+              {profile.degree}
             </h3>
-            <p className="mt-2 text-slate-700">
-              Uganda Advanced Certificate of Education — 2022
+            <p className="mt-1 text-slate-600">
+              {profile.university} · Nairobi, Kenya
             </p>
-            <p className="mt-1 text-slate-700">
-              Uganda Certificate of Education — 2019
+
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+              Relevant coursework
             </p>
-            <p className="mt-4 text-sm text-slate-600">
-              Recipient of the CNOOC Best Performer's Award
-              for outstanding UCE academic performance (2020).
-              Served as Sanitation Prefect from 2021 to 2022.
-            </p>
-          </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {coursework.map((c) => (
+                <span
+                  key={c}
+                  className="rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-700"
+                >
+                  {c}
+                </span>
+              ))}
+            </div>
+          </article>
+
+          <article className="rounded-3xl border border-slate-200 bg-white p-7 md:p-9">
+            <span className="inline-flex rounded-2xl bg-emerald-50 p-3 text-emerald-600">
+              <BookOpen size={26} />
+            </span>
+            <h3 className="mt-5 text-xl font-bold text-ink">
+              Uganda Advanced & Ordinary Certificates
+            </h3>
+            <p className="mt-1 text-slate-600">UACE 2022 · UCE 2019</p>
+            <div className="mt-6 flex gap-3 rounded-2xl bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+              <Award size={20} className="shrink-0" />
+              CNOOC Best Performer's Award for outstanding UCE results (2020);
+              Sanitation Prefect (2021–2022).
+            </div>
+          </article>
         </div>
       </section>
 
       <section className="grid gap-10 md:grid-cols-2">
         <div>
-          <SectionHeading
-            eyebrow="Beyond Engineering"
-            title="Areas of Interest"
-          />
-          <div className="flex flex-wrap gap-3">
+          <SectionHeading eyebrow="Interests" title="What I care about" />
+          <div className="-mt-2 flex flex-wrap gap-2.5">
             {profile.interests.map((interest) => (
               <span
                 key={interest}
-                className="rounded-full border border-slate-200 bg-sky-50 px-4 py-2 text-sm text-slate-700"
+                className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700"
               >
                 {interest}
               </span>
@@ -148,18 +122,24 @@ export default function About() {
         </div>
 
         <div>
-          <SectionHeading
-            eyebrow="Communication"
-            title="Languages"
-          />
-          <div className="space-y-3">
+          <SectionHeading eyebrow="Languages" title="What I speak" />
+          <div className="-mt-2 divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white">
             {profile.languages.map((language) => (
               <div
                 key={language.name}
-                className="flex justify-between rounded-xl border border-slate-200 bg-sky-50 px-5 py-4"
+                className="flex items-center justify-between px-5 py-3.5"
               >
-                <span className="text-slate-900">{language.name}</span>
-                <span className="text-sky-700">{language.level}</span>
+                <span className="font-medium text-ink">{language.name}</span>
+                <span
+                  className={
+                    "rounded-full px-2.5 py-0.5 text-xs font-semibold " +
+                    (language.level === "Fluent"
+                      ? "bg-emerald-50 text-emerald-700"
+                      : "bg-slate-100 text-slate-600")
+                  }
+                >
+                  {language.level}
+                </span>
               </div>
             ))}
           </div>

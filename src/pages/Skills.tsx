@@ -1,10 +1,8 @@
-
 import {
-  BrainCircuit,
-  ShieldCheck,
   Code2,
   Database,
-  Globe,
+  ClipboardList,
+  Smartphone,
   Terminal,
   Users,
 } from "lucide-react";
@@ -12,50 +10,52 @@ import type { LucideIcon } from "lucide-react";
 import SectionHeading from "../components/ui/SectionHeadings";
 import { skillGroups } from "../data/skills";
 
-const icons: Record<string, LucideIcon> = {
-  Security: ShieldCheck,
-  "Programming Languages": Code2,
-  "Frontend Development": Globe,
-  "Backend & Databases": Database,
-  "AI & Emerging Technologies": BrainCircuit,
-  "Tools & Deployment": Terminal,
-  "Professional Skills": Users,
+const icons: Record<string, { icon: LucideIcon; tint: string }> = {
+  Languages: { icon: Code2, tint: "bg-brand-50 text-brand-600" },
+  "Web & Mobile": { icon: Smartphone, tint: "bg-sky-50 text-sky-600" },
+  "Backend & Data": { icon: Database, tint: "bg-emerald-50 text-emerald-600" },
+  "Tools & DevOps": { icon: Terminal, tint: "bg-slate-100 text-slate-700" },
+  "Software Process": { icon: ClipboardList, tint: "bg-amber-50 text-amber-600" },
+  "Professional Skills": { icon: Users, tint: "bg-rose-50 text-rose-600" },
 };
 
 export default function Skills() {
   return (
-    <div className="space-y-16 pb-16">
+    <div className="space-y-16">
       <section>
         <SectionHeading
-          eyebrow="Technical Toolkit"
-          title="Skills & Technologies"
-          description="Programming languages, development technologies, platforms and professional capabilities I've worked with through academic, project and community experiences."
+          as="h1"
+          eyebrow="Skills"
+          title="My toolkit"
+          description="The languages, frameworks and practices I use to take software from requirements to production."
         />
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group) => {
-            const Icon = icons[group.category] ?? Code2;
+            const { icon: Icon, tint } = icons[group.category] ?? {
+              icon: Code2,
+              tint: "bg-brand-50 text-brand-600",
+            };
 
             return (
               <article
                 key={group.category}
-                className="rounded-2xl border border-slate-200 bg-slate-50 p-7 transition-colors hover:border-cyan-400/30"
+                className="rounded-3xl border border-slate-200 bg-white p-7 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-200/70"
               >
-                <div className="mb-6 flex items-center gap-4">
-                  <div className="rounded-xl bg-cyan-400/10 p-3 text-sky-700">
-                    <Icon size={24} />
-                  </div>
-
-                  <h2 className="text-lg font-semibold text-slate-900">
+                <div className="mb-5 flex items-center gap-3">
+                  <span className={"rounded-2xl p-3 " + tint}>
+                    <Icon size={22} />
+                  </span>
+                  <h2 className="text-lg font-bold text-ink">
                     {group.category}
                   </h2>
                 </div>
 
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="rounded-lg border border-slate-200 bg-sky-100 px-4 py-2 text-sm text-slate-700 transition-colors hover:border-cyan-400/40 hover:text-sky-700"
+                      className="rounded-full bg-slate-100 px-3 py-1.5 text-sm text-slate-700"
                     >
                       {skill}
                     </span>
@@ -64,29 +64,6 @@ export default function Skills() {
               </article>
             );
           })}
-        </div>
-      </section>
-
-      <section className="rounded-3xl border border-slate-200 bg-sky-50 p-8 md:p-12">
-        <SectionHeading
-          eyebrow="Professional Development"
-          title="Continuously learning and building."
-          description="My software engineering studies and practical projects help me develop stronger foundations in software design, application development, problem solving and collaboration."
-        />
-
-        <div className="grid gap-4 md:grid-cols-3">
-          {[
-            "Software Design & OOP",
-            "Data Structures & Algorithms",
-            "Full-Stack Application Development",
-          ].map((area) => (
-            <div
-              key={area}
-              className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-5 text-sm font-medium text-sky-800"
-            >
-              {area}
-            </div>
-          ))}
         </div>
       </section>
     </div>
